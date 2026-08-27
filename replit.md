@@ -5,13 +5,20 @@ MAUM = 마음상태: 감시(Monitor) · 알림(Alert) · 이해(Understand) · �
 
 ## Run & Operate
 
-- Expo 모바일 앱: `pnpm --filter @workspace/biosense-mobile run dev` (workflow: `artifacts/biosense-mobile: expo`)
-- API 서버: `pnpm --filter @workspace/api-server run dev` (workflow: `artifacts/api-server: API Server`, port 8080, path `/api`)
-- 피치덱: `pnpm --filter @workspace/mind-alarm-pitch run dev` (workflow: `artifacts/mind-alarm-pitch: web`)
+Cursor / 로컬:
+
+- Expo 모바일 앱: `pnpm dev:mobile` 또는 `pnpm --filter @workspace/biosense-mobile run dev`
+- 웹 미리보기: `pnpm dev:mobile:web`
+- API 서버: `pnpm dev:api` (port 8080, path `/api`)
 - `pnpm run typecheck` — 전체 타입 검사
 - `pnpm --filter @workspace/api-spec run codegen` — OpenAPI → React Query hooks + Zod 스키마 재생성
 - `pnpm --filter @workspace/db run push` — DB 스키마 적용 (dev only)
-- Required env: `SESSION_SECRET`, `DATABASE_URL`
+- Required env for API: `DATABASE_URL` (see `.env.example`)
+
+Replit:
+
+- Expo: `pnpm --filter @workspace/biosense-mobile run dev:replit`
+- API: `pnpm --filter @workspace/api-server run dev`
 
 ## Stack
 
@@ -41,8 +48,6 @@ artifacts/
   api-server/
     src/routes/             # biosignals, events, recovery, user, insights, simulation
     src/lib/biosignal-simulator.ts  # 핵심 분류 알고리즘
-  mind-alarm-pitch/
-    src/pages/slides/       # Slide01~17 (DM Sans, #0d0f14 bg, #22d3ee accent)
 lib/
   api-spec/openapi.yaml     # API 계약 원본
   db/schema.ts              # Drizzle 스키마
@@ -62,7 +67,6 @@ lib/
 - stress / anxiety / crisis / obsession(집착) 감지 시 진동 알림 + 배너 표시 + 로컬 알림
 - 호흡·그라운딩 회복 운동 제공
 - 이벤트 기록 및 피드백 저장
-- 17슬라이드 제품 피치덱 (maum-alarm 브랜딩)
 
 ## User preferences
 

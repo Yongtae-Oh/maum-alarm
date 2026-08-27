@@ -33,8 +33,15 @@ const AuthContext = createContext<AuthContextValue>({
 });
 
 function getApiBaseUrl(): string {
+  if (process.env.EXPO_PUBLIC_API_URL) {
+    return process.env.EXPO_PUBLIC_API_URL.replace(/\/+$/, "");
+  }
   if (process.env.EXPO_PUBLIC_DOMAIN) {
-    return `https://${process.env.EXPO_PUBLIC_DOMAIN}`;
+    const domain = process.env.EXPO_PUBLIC_DOMAIN.replace(/^https?:\/\//, "");
+    return `https://${domain}`;
+  }
+  if (typeof __DEV__ !== "undefined" && __DEV__) {
+    return "http://localhost:8080";
   }
   return "";
 }
